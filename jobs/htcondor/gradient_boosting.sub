@@ -5,6 +5,7 @@ arguments = /mnt/shared/churn/ecommerce-churn/scripts/train_gradient_boosting.py
 initialdir = /mnt/shared/churn/ecommerce-churn
 should_transfer_files = NO
 request_cpus = 1
+request_memory = 3500
 log = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/gradient_boosting.$(Cluster).$(Process).log
 output = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/gradient_boosting.$(Cluster).$(Process).out
 error = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/gradient_boosting.$(Cluster).$(Process).err

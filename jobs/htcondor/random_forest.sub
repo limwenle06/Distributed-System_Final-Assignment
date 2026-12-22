@@ -5,6 +5,7 @@ arguments = /mnt/shared/churn/ecommerce-churn/scripts/train_random_forest.py
 initialdir = /mnt/shared/churn/ecommerce-churn
 should_transfer_files = NO
 request_cpus = 1
+request_memory = 3500
 log = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/random_forest.$(Cluster).$(Process).log
 output = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/random_forest.$(Cluster).$(Process).out
 error = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/random_forest.$(Cluster).$(Process).err
