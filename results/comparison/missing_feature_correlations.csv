@@ -1,0 +1,18 @@
+feature_with_missing_values,planned_imputation_group,missing_cells_in_training,best_correlated_numeric_feature,pearson_r,absolute_pearson_r,complete_pair_rows
+Age,Median planned,1970,Returns_Rate,-0.010959,0.010959,34562
+Membership_Years,Not in planned groups,5,Returns_Rate,-0.031869,0.031869,36360
+Session_Duration_Avg,KNN planned,2758,Mobile_App_Usage,0.756129,0.756129,33502
+Pages_Per_Session,KNN planned,2398,Session_Duration_Avg,0.755357,0.755357,35003
+Cart_Abandonment_Rate,KNN planned,23,Session_Duration_Avg,-0.700102,0.700102,37204
+Wishlist_Items,KNN planned,3218,Session_Duration_Avg,0.667523,0.667523,34234
+Total_Purchases,KNN planned,35,Session_Duration_Avg,0.671324,0.671324,37193
+Days_Since_Last_Purchase,Median planned,2397,Total_Purchases,0.008885,0.008885,37554
+Discount_Usage_Rate,Median planned,2939,Total_Purchases,0.032959,0.032959,37011
+Returns_Rate,Median planned,3620,Total_Purchases,0.268831,0.268831,36334
+Email_Open_Rate,KNN planned,2012,Session_Duration_Avg,0.668481,0.668481,35438
+Customer_Service_Calls,Median planned,135,Session_Duration_Avg,-0.417089,0.417089,37107
+Product_Reviews_Written,KNN planned,2798,Session_Duration_Avg,0.604392,0.604392,34626
+Social_Media_Engagement_Score,KNN planned,4794,Session_Duration_Avg,0.657278,0.657278,32772
+Mobile_App_Usage,KNN planned,3991,Session_Duration_Avg,0.756129,0.756129,33502
+Payment_Method_Diversity,Median planned,1993,Lifetime_Value,0.007112,0.007112,37991
+Credit_Balance,KNN planned,4371,Session_Duration_Avg,0.565111,0.565111,33193
