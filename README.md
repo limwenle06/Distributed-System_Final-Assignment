@@ -3,9 +3,9 @@
 ## Project structure
 
 - `data/raw/` — original dataset; keep it unchanged.
-- `data/processed/` — cleaned copy and un-imputed train/test split files.
-- `preprocessing/` — cleaning, splitting, and missing-feature correlation scripts.
-- `scripts/` — planned model training and evaluation scripts.
+- `data/processed/` — cleaned, split, imputed, encoded, and model-ready CSV files.
+- `preprocessing/` — data cleaning, splitting, imputation, encoding, and scaling scripts.
+- `scripts/` — separate training and evaluation scripts for each model.
 - `jobs/` — planned SLURM batch scripts for the four model runs.
 - `models/` — saved trained models.
 - `results/metrics/` — model evaluation metrics.
@@ -13,7 +13,7 @@
 - `results/comparison/` — model comparisons and the correlation summary.
 - `logs/preprocessing/` and `logs/jobs/` — preprocessing and SLURM logs.
 - `config/` — shared project configuration.
-- `requirements.txt` — reserved for dependencies used by later project stages.
+- `requirements.txt` — Python packages used by preprocessing and later project stages.
 
 Expected raw dataset: `data/raw/ecommerce_customer_churn_dataset.csv`.
 
@@ -32,17 +32,20 @@ Use `python` from the activated environment, or call
 `.venv\Scripts\python.exe` directly on Windows. On Ubuntu, the corresponding
 interpreter path is `.venv/bin/python`.
 
-## Cleaning, splitting, and correlation workflow
+## Preprocessing workflow
 
-The current preprocessing scripts use only Python's standard library.
-Run them in order from the project root:
+Run these scripts in order from the project root:
 
 ```powershell
 python preprocessing/clean_data.py
 python preprocessing/split_dataset.py
 python preprocessing/analyze_missing_correlations.py
 python preprocessing/handle_missing_values.py
+python preprocessing/encode_and_scale.py
 ```
+
+Cleaning, splitting, and correlation use Python's standard library. Imputation,
+encoding, and scaling use pandas and scikit-learn from `requirements.txt`.
 
 ### Cleaning
 
@@ -85,15 +88,43 @@ to their original units after imputation. The script preserves `Churned` as a
 label and writes `data/processed/train_processed.csv` and
 `data/processed/test_processed.csv`.
 
+### Encoding and scaling
+
+`preprocessing/encode_and_scale.py` reads the two imputed split files. It
+one-hot encodes `Gender`, `Country`, `City`, and `Signup_Quarter`. The encoder
+learns its categories from the training split only; an unfamiliar test category
+is safely represented as all zeros for that category group. The script keeps
+`Churned` as the label and does not transform it.
+
+The script writes four files:
+
+- `train_encoded.csv` and `test_encoded.csv` keep numeric feature values in
+  their original units. These are prepared for Decision Tree, Random Forest,
+  and Gradient Boosting.
+- `train_logistic_scaled.csv` and `test_logistic_scaled.csv` standardize the
+  numeric features. The scaler is fitted on training data only and reused on
+  test data. One-hot columns stay as 0/1. These are prepared for Logistic
+  Regression.
+
+Both pairs keep matching feature columns and their original row counts. This
+step prepares the inputs; it does not train any models.
+
 ## Later project workflow
 
-1. Fit approved imputers and preprocessing transformations on training data
-   only, then transform the test data with those fitted transformations.
-2. Encode categorical features and scale numerical features where needed.
-3. Train and evaluate Logistic Regression, Decision Tree, Random Forest, and
-   Gradient Boosting using consistent splits.
-4. Run approved experiments through SLURM and record metrics, timings, and
+1. Run each model script on its matching prepared train/test files.
+2. Compare the saved model metrics and decide whether tuning is needed.
+3. Run approved experiments through SLURM and record metrics, timings, and
    observations.
 
-Model training, categorical encoding, and SLURM jobs are not implemented by
-the current scripts.
+### Separate model scripts
+
+Each model has its own script. Logistic Regression reads the scaled files;
+Decision Tree, Random Forest, and Gradient Boosting read the encoded files.
+Each script trains on its training file, evaluates against its test file, and
+writes a metrics CSV under `results/metrics/`. The metrics include accuracy,
+precision, recall, F1 score, ROC AUC, confusion-matrix counts, and run times.
+
+The baseline scripts have been run on 39,984 training rows and 9,996 test
+rows. Each model's scores and run times are saved in its own CSV under
+`results/metrics/`. These are baseline results; hyperparameter tuning has not
+been done. SLURM job files have not been added yet.

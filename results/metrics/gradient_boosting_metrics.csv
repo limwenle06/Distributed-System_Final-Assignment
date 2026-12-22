@@ -1,0 +1,2 @@
+model,train_rows,test_rows,positive_class,accuracy,precision,recall,f1_score,roc_auc,true_negative,false_positive,false_negative,true_positive,fit_time_seconds,prediction_time_seconds
+Gradient Boosting,39984,9996,1,0.9215686274509803,0.9318834632745179,0.7860851505711319,0.8527975966954563,0.9258998204910422,6941,166,618,2271,17.97013410006184,0.04176080005709082
