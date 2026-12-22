@@ -6,12 +6,13 @@
 - `data/processed/` — cleaned, split, imputed, encoded, and model-ready CSV files.
 - `preprocessing/` — data cleaning, splitting, imputation, encoding, and scaling scripts.
 - `scripts/` — separate training and evaluation scripts for each model.
-- `jobs/` — planned SLURM batch scripts for the four model runs.
-- `models/` — saved trained models.
+- `jobs/htcondor/` — HTCondor submit descriptions for preprocessing and model jobs.
+- `dag/` — DAGMan workflow describing job dependencies and parallel model runs.
+- `models/` — reserved for saved trained models; the current scripts do not save model objects.
 - `results/metrics/` — model evaluation metrics.
 - `results/execution_times/` — experiment timing records.
 - `results/comparison/` — model comparisons and the correlation summary.
-- `logs/preprocessing/` and `logs/jobs/` — preprocessing and SLURM logs.
+- `logs/preprocessing/` and `logs/jobs/htcondor/` — preprocessing and cluster job logs.
 - `config/` — shared project configuration.
 - `requirements.txt` — Python packages used by preprocessing and later project stages.
 
@@ -113,7 +114,7 @@ step prepares the inputs; it does not train any models.
 
 1. Run each model script on its matching prepared train/test files.
 2. Compare the saved model metrics and decide whether tuning is needed.
-3. Run approved experiments through SLURM and record metrics, timings, and
+3. Run the workflow through HTCondor DAGMan and record metrics, timings, and
    observations.
 
 ### Separate model scripts
@@ -127,4 +128,31 @@ precision, recall, F1 score, ROC AUC, confusion-matrix counts, and run times.
 The baseline scripts have been run on 39,984 training rows and 9,996 test
 rows. Each model's scores and run times are saved in its own CSV under
 `results/metrics/`. These are baseline results; hyperparameter tuning has not
-been done. SLURM job files have not been added yet.
+been done.
+
+## HTCondor cluster workflow
+
+The project is prepared for the existing HTCondor cluster described in the
+Windows handover guide. Place the project at `/mnt/shared/churn` on the shared
+filesystem. The submit files use the cluster's shared Python environment at
+`/opt/venv/bin/python` and set `should_transfer_files = NO`, because the worker
+nodes can read the project from shared storage.
+
+`dag/churn_workflow.dag` runs cleaning before splitting. After the split,
+correlation analysis and imputation can run in parallel. Encoding/scaling
+starts after imputation; the four model jobs start after encoding/scaling and
+can then run in parallel. Their HTCondor standard output,
+error, and event logs are written under `logs/jobs/htcondor/`; model metrics
+remain under `results/metrics/`.
+
+After connecting to the active cluster, check the pool and shared mount, then
+submit the DAG from the project root:
+
+```bash
+condor_status
+df -h /mnt/shared
+condor_submit_dag dag/churn_workflow.dag
+```
+
+These job files are prepared locally. They have not been submitted to or run on
+the cluster.
