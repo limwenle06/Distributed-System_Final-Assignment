@@ -1,0 +1,11 @@
+# Confirm one execute node can use the shared Python environment and project.
+universe = vanilla
+executable = /opt/venv/bin/python
+arguments = /mnt/shared/churn/ecommerce-churn/scripts/cluster_smoke_test.py
+initialdir = /mnt/shared/churn/ecommerce-churn
+should_transfer_files = NO
+request_cpus = 1
+log = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/smoke_test.$(Cluster).$(Process).log
+output = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/smoke_test.$(Cluster).$(Process).out
+error = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/smoke_test.$(Cluster).$(Process).err
+queue 1

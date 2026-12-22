@@ -1,11 +1,11 @@
 # Impute missing values using training-fitted imputers.
 universe = vanilla
 executable = /opt/venv/bin/python
-arguments = /mnt/shared/churn/preprocessing/handle_missing_values.py
-initialdir = /mnt/shared/churn
+arguments = /mnt/shared/churn/ecommerce-churn/preprocessing/handle_missing_values.py
+initialdir = /mnt/shared/churn/ecommerce-churn
 should_transfer_files = NO
 request_cpus = 1
-log = /mnt/shared/churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).log
-output = /mnt/shared/churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).out
-error = /mnt/shared/churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).err
+log = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).log
+output = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).out
+error = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/impute.$(Cluster).$(Process).err
 queue 1

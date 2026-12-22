@@ -1,17 +1,17 @@
-# Submit from /mnt/shared/churn with:
+# Submit from /mnt/shared/churn/ecommerce-churn with:
 #   condor_submit_dag dag/churn_workflow.dag
 
-JOB CLEAN /mnt/shared/churn/jobs/htcondor/clean.sub
-JOB SPLIT /mnt/shared/churn/jobs/htcondor/split.sub
-JOB CORRELATION /mnt/shared/churn/jobs/htcondor/correlation.sub
-JOB IMPUTE /mnt/shared/churn/jobs/htcondor/impute.sub
-JOB ENCODE_SCALE /mnt/shared/churn/jobs/htcondor/encode_scale.sub
-JOB LOGISTIC_REGRESSION /mnt/shared/churn/jobs/htcondor/logistic_regression.sub
-JOB DECISION_TREE /mnt/shared/churn/jobs/htcondor/decision_tree.sub
-JOB RANDOM_FOREST /mnt/shared/churn/jobs/htcondor/random_forest.sub
-JOB GRADIENT_BOOSTING /mnt/shared/churn/jobs/htcondor/gradient_boosting.sub
+JOB CLEAN /mnt/shared/churn/ecommerce-churn/jobs/htcondor/clean.sub
+JOB SPLIT /mnt/shared/churn/ecommerce-churn/jobs/htcondor/split.sub
+JOB CORRELATION /mnt/shared/churn/ecommerce-churn/jobs/htcondor/correlation.sub
+JOB IMPUTE /mnt/shared/churn/ecommerce-churn/jobs/htcondor/impute.sub
+JOB ENCODE_SCALE /mnt/shared/churn/ecommerce-churn/jobs/htcondor/encode_scale.sub
+JOB LOGISTIC_REGRESSION /mnt/shared/churn/ecommerce-churn/jobs/htcondor/logistic_regression.sub
+JOB DECISION_TREE /mnt/shared/churn/ecommerce-churn/jobs/htcondor/decision_tree.sub
+JOB RANDOM_FOREST /mnt/shared/churn/ecommerce-churn/jobs/htcondor/random_forest.sub
+JOB GRADIENT_BOOSTING /mnt/shared/churn/ecommerce-churn/jobs/htcondor/gradient_boosting.sub
 
-JOBSTATE_LOG /mnt/shared/churn/logs/jobs/htcondor/churn_workflow.jobstate.log
+JOBSTATE_LOG /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/churn_workflow.jobstate.log
 
 PARENT CLEAN CHILD SPLIT
 PARENT SPLIT CHILD CORRELATION IMPUTE

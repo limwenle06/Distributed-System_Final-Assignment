@@ -1,11 +1,11 @@
 # Train and evaluate Logistic Regression with scaled inputs.
 universe = vanilla
 executable = /opt/venv/bin/python
-arguments = /mnt/shared/churn/scripts/train_logistic_regression.py
-initialdir = /mnt/shared/churn
+arguments = /mnt/shared/churn/ecommerce-churn/scripts/train_logistic_regression.py
+initialdir = /mnt/shared/churn/ecommerce-churn
 should_transfer_files = NO
 request_cpus = 1
-log = /mnt/shared/churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).log
-output = /mnt/shared/churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).out
-error = /mnt/shared/churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).err
+log = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).log
+output = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).out
+error = /mnt/shared/churn/ecommerce-churn/logs/jobs/htcondor/logistic_regression.$(Cluster).$(Process).err
 queue 1

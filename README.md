@@ -5,8 +5,8 @@
 - `data/raw/` — original dataset; keep it unchanged.
 - `data/processed/` — cleaned, split, imputed, encoded, and model-ready CSV files.
 - `preprocessing/` — data cleaning, splitting, imputation, encoding, and scaling scripts.
-- `scripts/` — separate training and evaluation scripts for each model.
-- `jobs/htcondor/` — HTCondor submit descriptions for preprocessing and model jobs.
+- `scripts/` — model training/evaluation scripts and a cluster preflight check.
+- `jobs/htcondor/` — HTCondor submit descriptions for preflight, preprocessing, and model jobs.
 - `dag/` — DAGMan workflow describing job dependencies and parallel model runs.
 - `models/` — reserved for saved trained models; the current scripts do not save model objects.
 - `results/metrics/` — model evaluation metrics.
@@ -133,7 +133,7 @@ been done.
 ## HTCondor cluster workflow
 
 The project is prepared for the existing HTCondor cluster described in the
-Windows handover guide. Place the project at `/mnt/shared/churn` on the shared
+Windows handover guide. Place the project at `/mnt/shared/churn/ecommerce-churn` on the shared
 filesystem. The submit files use the cluster's shared Python environment at
 `/opt/venv/bin/python` and set `should_transfer_files = NO`, because the worker
 nodes can read the project from shared storage.
@@ -145,12 +145,21 @@ can then run in parallel. Their HTCondor standard output,
 error, and event logs are written under `logs/jobs/htcondor/`; model metrics
 remain under `results/metrics/`.
 
-After connecting to the active cluster, check the pool and shared mount, then
-submit the DAG from the project root:
+After connecting to the active cluster, go to the project root and check the
+pool and shared mount. Then submit the small preflight job first:
 
 ```bash
+cd /mnt/shared/churn/ecommerce-churn
 condor_status
 df -h /mnt/shared
+condor_submit jobs/htcondor/smoke_test.sub
+```
+
+Check its output under `logs/jobs/htcondor/`. It should show the worker name,
+Python and package versions, and that the raw dataset is visible. It does not
+read or modify the dataset. If the preflight succeeds, submit the full DAG:
+
+```bash
 condor_submit_dag dag/churn_workflow.dag
 ```
 
