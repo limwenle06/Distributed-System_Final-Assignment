@@ -64,6 +64,7 @@ MEDIAN_FEATURES = {
     "Returns_Rate",
     "Customer_Service_Calls",
     "Payment_Method_Diversity",
+    "Membership_Years",
 }
 
 

@@ -1,6 +1,6 @@
 feature_with_missing_values,planned_imputation_group,missing_cells_in_training,best_correlated_numeric_feature,pearson_r,absolute_pearson_r,complete_pair_rows
 Age,Median planned,1970,Returns_Rate,-0.010959,0.010959,34562
-Membership_Years,Not in planned groups,5,Returns_Rate,-0.031869,0.031869,36360
+Membership_Years,Median planned,5,Returns_Rate,-0.031869,0.031869,36360
 Session_Duration_Avg,KNN planned,2758,Mobile_App_Usage,0.756129,0.756129,33502
 Pages_Per_Session,KNN planned,2398,Session_Duration_Avg,0.755357,0.755357,35003
 Cart_Abandonment_Rate,KNN planned,23,Session_Duration_Avg,-0.700102,0.700102,37204

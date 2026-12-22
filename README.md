@@ -8,12 +8,9 @@
 - `scripts/` — model training/evaluation scripts and a cluster preflight check.
 - `jobs/htcondor/` — HTCondor submit descriptions for preflight, preprocessing, and model jobs.
 - `dag/` — DAGMan workflow describing job dependencies and parallel model runs.
-- `models/` — reserved for saved trained models; the current scripts do not save model objects.
 - `results/metrics/` — model evaluation metrics.
-- `results/execution_times/` — experiment timing records.
 - `results/comparison/` — model comparisons and the correlation summary.
-- `logs/preprocessing/` and `logs/jobs/htcondor/` — preprocessing and cluster job logs.
-- `config/` — shared project configuration.
+- `logs/jobs/htcondor/` — HTCondor job logs.
 - `requirements.txt` — Python packages used by preprocessing and later project stages.
 
 Expected raw dataset: `data/raw/ecommerce_customer_churn_dataset.csv`.
@@ -163,5 +160,6 @@ read or modify the dataset. If the preflight succeeds, submit the full DAG:
 condor_submit_dag dag/churn_workflow.dag
 ```
 
-These job files are prepared locally. They have not been submitted to or run on
-the cluster.
+The preflight job and full DAG have been run on the cluster. The DAG completed
+all nine workflow nodes successfully. The generated model metrics are saved in
+`results/metrics/`.
