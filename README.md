@@ -41,6 +41,7 @@ Run them in order from the project root:
 python preprocessing/clean_data.py
 python preprocessing/split_dataset.py
 python preprocessing/analyze_missing_correlations.py
+python preprocessing/handle_missing_values.py
 ```
 
 ### Cleaning
@@ -73,6 +74,17 @@ The report is written to
 terminal. This is an exploratory relationship summary; it does not perform
 KNN or median imputation. KNN should use multiple suitable numerical features.
 
+### Missing-value imputation
+
+`preprocessing/handle_missing_values.py` scales the ten approved KNN features
+using a scaler fitted on the training split, then fits `KNNImputer` with five
+neighbours on training data. It reuses that fitted imputer for train and test.
+It separately fits median imputers for the seven approved median features,
+including `Membership_Years`, using training data only. KNN values are returned
+to their original units after imputation. The script preserves `Churned` as a
+label and writes `data/processed/train_processed.csv` and
+`data/processed/test_processed.csv`.
+
 ## Later project workflow
 
 1. Fit approved imputers and preprocessing transformations on training data
@@ -83,5 +95,5 @@ KNN or median imputation. KNN should use multiple suitable numerical features.
 4. Run approved experiments through SLURM and record metrics, timings, and
    observations.
 
-Model training, imputation, encoding, scaling, and SLURM jobs are not
-implemented by the current preprocessing scripts.
+Model training, categorical encoding, and SLURM jobs are not implemented by
+the current scripts.
